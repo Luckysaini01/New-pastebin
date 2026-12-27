@@ -114,4 +114,5 @@
 .brand{flex:0 0 auto}
 @media(max-width:640px){.code-body pre,.code-body code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}}
 @media(max-width:560px){.history-dropdown>summary>span:nth-child(2){display:none}.nav-links>a{white-space:nowrap}}
+@media(max-width:360px){.nav{gap:8px}.nav-links{gap:6px}.brand{gap:6px;font-size:12px}.brand-mark{width:30px;height:30px}}
 
