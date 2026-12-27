@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Lucky Pastebin
 
-## Getting Started
+A Next.js pastebin with Supabase Auth, permanent paste links, password locks, syntax highlighting, owner editing and deletion, anonymous recent-paste recovery, and an admin moderation panel.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Create a Supabase project. In **Project Settings â†’ API**, copy the project URL, publishable key, and secret key into `.env.local`.
+2. Set `PASTE_COOKIE_SECRET` to a random secret with at least 32 characters. This signs password-unlock and admin verification cookies.
+3. Create a bcrypt hash for your admin PIN and put it in `ADMIN_PIN_HASH`:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```powershell
+   node -e "require('bcryptjs').hash('your-pin', 10).then(console.log)"
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. In Supabase SQL Editor, run `supabase/migrations/001_initial.sql`.
+5. In Supabase Auth, create or promote your admin user by setting its `app_metadata` to `{ "role": "admin" }` with the Supabase admin tooling. Never put the secret key in browser code.
+6. Restart the dev server after editing environment values, then run `npm run dev`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- Email/password sign-up and login through Supabase Auth.
+- Public and unlisted paste links; optional bcrypt password lock.
+- Protected paste content stays out of the public safe view. Unlock cookies are HTTP-only and expire after one hour.
+- Server-side Shiki highlighting and client-side highlight.js after password unlock.
+- Dashboard with search, visibility/password filters, pagination, owner-only edit and confirmed delete.
+- Anonymous paste slugs saved locally, then claimable after sign-in.
+- Admin moderation requires an admin app role, a bcrypt PIN, and the server service key.
 
-To learn more about Next.js, take a look at the following resources:
+The application needs a configured Supabase project for paste and auth flows. Keep `.env.local` private.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Google sign-in
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Enable Google under Supabase **Authentication → Sign In / Providers** and enter your Google OAuth client ID and secret there. In Google Cloud, add Supabase's callback URL shown in that provider settings page as an authorized redirect URI. Add http://localhost:3000/auth/callback to Supabase **Authentication → URL Configuration → Redirect URLs** (and the deployed callback URL when deploying). The app's login and signup pages now include Google OAuth buttons.
+
+
+To enable optional paste descriptions and notes, run supabase/migrations/002_paste_details.sql after migration 001 in the Supabase SQL Editor.

@@ -1,0 +1,3 @@
+"use client";
+import { useState } from "react";
+export default function ClaimPastesButton() { const [message, setMessage] = useState(""); async function claim() { const slugs = JSON.parse(localStorage.getItem("lucky-recent-pastes") || "[]") as string[]; const res = await fetch("/api/pastes/claim", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slugs }) }); const data = await res.json(); setMessage(res.ok ? `${data.claimed} paste(s) added to your account.` : data.error || "Could not claim pastes."); } return <div><button className="button secondary" onClick={claim}>Claim recent pastes</button>{message && <p className="subtle">{message}</p>}</div>; }

@@ -1,69 +1,49 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Link from "next/link";
+import PasteForm from "@/components/PasteForm";
+import RecentShared from "@/components/RecentShared";
+
+function RecentSharedFallback() {
+  return <div className="empty" style={{ marginBottom: 55 }}>Loading shared snippets…</div>;
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="page-shell">
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="hero-kicker"><i /> A small home for good ideas</span>
+          <h1>Keep your code <em>close.</em></h1>
+          <p>Save the little things worth finding again. Share a clean link, keep private notes tucked away, and get back to what you were building.</p>
+          <div className="hero-actions">
+            <Link className="button" href="#create">Make a paste <span aria-hidden="true">↗</span></Link>
+            <Link className="button secondary" href="/dashboard">Open your shelf</Link>
+          </div>
+          <div className="hero-proof"><span className="proof-dots" aria-hidden="true"><i /><i /><i /></span><span>Quick to save. Easy to find again.</span></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-visual" aria-label="Code snippet preview">
+          <div className="visual-blob" />
+          <div className="editor-card">
+            <div className="editor-top"><i className="dot" /><i className="dot" /><i className="dot" /><span className="editor-name">little-ideas.ts</span></div>
+            <pre className="editor-code"><b>const</b> goodIdea = &#123;{"\n"}  save: <span className="code-muted">(snippet)</span> =&gt; keepItClose(snippet),{"\n"}  share: (link) =&gt; sendItAlong(link),{"\n"}  find: () =&gt; <b>rightWhenYouNeedIt()</b>,{"\n"}&#125;;{"\n\n"}goodIdea.save(yourNextThing);</pre>
+          </div>
+          <div className="floating-note"><span>●</span> Saved for later</div>
         </div>
-      </main>
-    </div>
+      </section>
+      <section id="create" className="create-section">
+        <div className="create-intro">
+          <div><span className="eyebrow">01 / Capture</span><h2>Start with the snippet.</h2></div>
+          <p className="subtle">A useful bit of code, a note to yourself, or something worth sharing. It all starts here.</p>
+        </div>
+        <PasteForm />
+      </section>
+      <section style={{ paddingTop: 58 }}>
+        <div className="section-head">
+          <div><span className="eyebrow">02 / Browse</span><h2>Out in the open</h2></div>
+          <Link className="small-link" href="/dashboard">Your own pastes ↗</Link>
+        </div>
+        <Suspense fallback={<RecentSharedFallback />}><RecentShared /></Suspense>
+      </section>
+    </main>
   );
 }

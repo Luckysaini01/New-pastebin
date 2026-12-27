@@ -1,0 +1,4 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+export default function AdminRoleAction({ id, role }: { id: string; role: string }) { const router = useRouter(); const [busy, setBusy] = useState(false); const nextRole = role === "admin" ? "user" : "admin"; async function change() { if (!window.confirm(`Change this account role to ${nextRole}?`)) return; setBusy(true); const res = await fetch(`/api/admin/users/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: nextRole }) }); if (res.ok) router.refresh(); else { const data = await res.json(); window.alert(data.error || "Role update failed"); setBusy(false); } } return <button className="button secondary" disabled={busy} onClick={change}>{busy ? "Saving…" : `Make ${nextRole}`}</button>; }
