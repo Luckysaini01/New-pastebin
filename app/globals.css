@@ -109,3 +109,9 @@
 .admin-key-form h2{font-size:24px;letter-spacing:-.04em}
 @media(max-width:640px){.admin-page-heading{align-items:start;flex-direction:column}.admin-table-wrap .data-table{min-width:650px}.admin-key-form{margin:24px auto}}
 
+/* Phone layout: wrap long code lines and keep nav items on one line */
+.brand,.nav-links{white-space:nowrap}
+.brand{flex:0 0 auto}
+@media(max-width:640px){.code-body pre,.code-body code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}}
+@media(max-width:560px){.history-dropdown>summary>span:nth-child(2){display:none}.nav-links>a{white-space:nowrap}}
+

@@ -24,7 +24,7 @@ export default function RecentPastes() {
 
   return (
     <details className="nav-dropdown history-dropdown">
-      <summary><span className="history-mark" aria-hidden="true">↶</span><span>History</span><span className="history-count">{slugs.length}</span><span className="dropdown-chevron">⌄</span></summary>
+      <summary aria-label="History"><span className="history-mark" aria-hidden="true">↶</span><span>History</span><span className="history-count">{slugs.length}</span><span className="dropdown-chevron">⌄</span></summary>
       <div className="nav-popover history-popover">
         <div className="popover-heading"><strong>Recent pastes</strong><span>Saved on this device</span></div>
         {slugs.length ? <ul className="history-list">{slugs.map((slug, index) => (
