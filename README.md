@@ -1,39 +1,33 @@
 ﻿# Lucky Pastebin
 
-A Next.js pastebin with Supabase Auth, permanent paste links, password locks, syntax highlighting, owner editing and deletion, anonymous recent-paste recovery, and an admin moderation panel.
-
-## Run locally
-
-1. Create a Supabase project. In **Project Settings â†’ API**, copy the project URL, publishable key, and secret key into `.env.local`.
-2. Set `PASTE_COOKIE_SECRET` to a random secret with at least 32 characters. This signs password-unlock and admin verification cookies.
-3. Create a bcrypt hash for your admin PIN and put it in `ADMIN_PIN_HASH`:
-
-   ```powershell
-   node -e "require('bcryptjs').hash('your-pin', 10).then(console.log)"
-   ```
-
-4. In Supabase SQL Editor, run `supabase/migrations/001_initial.sql`.
-5. In Supabase Auth, create or promote your admin user by setting its `app_metadata` to `{ "role": "admin" }` with the Supabase admin tooling. Never put the secret key in browser code.
-6. Restart the dev server after editing environment values, then run `npm run dev`.
+A Next.js pastebin with Supabase authentication, shareable snippets, password locks, syntax highlighting, expiry controls, owner dashboards, profiles, and private admin moderation.
 
 ## Features
 
-- Email/password sign-up and login through Supabase Auth.
-- Public and unlisted paste links; optional bcrypt password lock.
-- Protected paste content stays out of the public safe view. Unlock cookies are HTTP-only and expire after one hour.
-- Server-side Shiki highlighting and client-side highlight.js after password unlock.
-- Dashboard with search, visibility/password filters, pagination, owner-only edit and confirmed delete.
-- Anonymous paste slugs saved locally, then claimable after sign-in.
-- Admin moderation requires an admin app role, a bcrypt PIN, and the server service key.
+- Create public or unlisted pastes without an account.
+- Sign in with Google, email/password, or a username/password account.
+- Add an optional profile name, note, syntax language, and password lock.
+- Choose paste expiry: never, 1 day, 7 days, or 30 days.
+- Manage owned pastes from the dashboard, including search, filters, edit, and delete.
+- Copy and download paste content and notes.
+- Use the admin portal at `/admin` to review notes and moderate pastes.
 
-The application needs a configured Supabase project for paste and auth flows. Keep `.env.local` private.
+## Local setup
 
+1. Install dependencies with `npm install`.
+2. Create `.env.local` with these server and browser settings:
 
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+   SUPABASE_SECRET_KEY=
+   PASTE_COOKIE_SECRET=
+   ADMIN_ACCESS_KEY=
+   ```
 
+   Keep `SUPABASE_SECRET_KEY`, `PASTE_COOKIE_SECRET`, and `ADMIN_ACCESS_KEY` private. Never use a `NEXT_PUBLIC_` prefix for them.
+3. In Supabase SQL Editor, run the migrations in order: `001_initial.sql`, `002_paste_details.sql`, then `003_paste_expiry.sql`.
+4. To enable Google sign-in, configure Google under Supabase **Authentication → Sign In / Providers**, then add your local and production callback URLs to Supabase Auth URL Configuration.
+5. Run `npm run dev` and open `http://localhost:3000`.
 
-## Google sign-in
-
-Enable Google under Supabase **Authentication → Sign In / Providers** and enter your Google OAuth client ID and secret there. In Google Cloud, add Supabase's callback URL shown in that provider settings page as an authorized redirect URI. Add http://localhost:3000/auth/callback to Supabase **Authentication → URL Configuration → Redirect URLs** (and the deployed callback URL when deploying). The app's login and signup pages now include Google OAuth buttons.
-
-
-To enable optional paste descriptions and notes, run supabase/migrations/002_paste_details.sql after migration 001 in the Supabase SQL Editor.
+Username-only accounts do not have email password recovery. Users should keep their user ID and password safe.
